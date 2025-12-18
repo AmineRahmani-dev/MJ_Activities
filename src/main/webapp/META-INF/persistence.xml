@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             version="3.1">
+
+    <persistence-unit name="ReservationPU" transaction-type="JTA">
+        <!-- Nom de la datasource configurée dans le serveur d'application -->
+        <jta-data-source>java:/MyDS</jta-data-source>
+
+        <!-- Déclaration de toutes les entités JPA -->
+        <class>com.maisonjeunes.model.Utilisateur</class>
+        <class>com.maisonjeunes.model.Salle</class>
+        <class>com.maisonjeunes.model.Reservation</class>
+        <class>com.maisonjeunes.model.Activite</class>
+        <class>com.maisonjeunes.model.Notification</class>
+        <class>com.maisonjeunes.model.Review</class>
+
+        <properties>
+            <!-- Génération automatique du schéma : create / update / none -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
+            
+            <!-- Dialecte Hibernate pour SQL Server (si tu utilises Hibernate comme provider) -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServerDialect"/>
+
+            <!-- Afficher les requêtes SQL pour debug -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+            
+            <!-- Gestion de la génération automatique des tables -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+        </properties>
+    </persistence-unit>
+</persistence>
